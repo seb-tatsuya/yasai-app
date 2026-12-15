@@ -1,32 +1,30 @@
-name: YAML basic syntax example
+name: run nexttest.yaml
 
 # Trigger
 on:
-  workflow_dispatch:
+  pull_request: # プルリクエストをトリガーにする
+    branches: ["main"]
 
 env:
   APP_NAME: "yasai-app"
   ENABLE_LOGS: true
   RETRY_COUNT: 3
 
+# 
 jobs:
-  example:
-    name: Basic YAML example
-    runs-on: ubuntu-latest
+  test: # jobの名前（ID）
+    runs-on: ubuntu-latest # 最新のubuntuのLTS版をjobの実行環境に指定(環境だけ作られるイメージ)
     steps:
-      - name: Print text and variables
-        run: |
-          echo "App: $APP_NAME"
+      - name: Checkout repository # (ステップ名) ステップ1の最初に何をするのかを明確にするための名前を指定
+        uses: actions/checkout@v7 # GitHub Actions公式のcheckoutアクションを使用してリポジトリをチェックアウト
 
-      # Nested mapping
-      - name: Show mapping example
-        env:
-          MESSAGE: "YAML supports mappings"
-        run: echo "$MESSAGE"
+      - name: Set up Node.js # (ステップ名) ステップ2 Node.jsの環境をセットアップするための名前を指定
+        uses: actions/setup-node@v7 # Node.jsの環境をセットアップアクションを使用して構築
+        with: # usesのアクションに渡すパラメータを指定するためのwith
+          node-version: '18' # Node.jsのバージョンを指定
 
-      # List (sequence)
-      - name: Show sequence example
-        run: |
-          for item in apple banana carrot; do
-            echo "$item"
-          done
+      - name: Install dependencies # (ステップ名) ステップ3 コードを動かすのに必要なライブラリーをインストールさせる
+        run: npm install # 依存関係のインストール
+
+      - name: Run tests # (ステップ名) ステップ4 テストを実行するための名前を指定
+        run: npm test # テストの実行   
