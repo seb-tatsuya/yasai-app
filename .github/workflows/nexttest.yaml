@@ -1,0 +1,32 @@
+name: YAML basic syntax example
+
+# Trigger
+on:
+  workflow_dispatch:
+
+env:
+  APP_NAME: "yasai-app"
+  ENABLE_LOGS: true
+  RETRY_COUNT: 3
+
+jobs:
+  example:
+    name: Basic YAML example
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print text and variables
+        run: |
+          echo "App: $APP_NAME"
+
+      # Nested mapping
+      - name: Show mapping example
+        env:
+          MESSAGE: "YAML supports mappings"
+        run: echo "$MESSAGE"
+
+      # List (sequence)
+      - name: Show sequence example
+        run: |
+          for item in apple banana carrot; do
+            echo "$item"
+          done
