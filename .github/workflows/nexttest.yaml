@@ -27,4 +27,4 @@ jobs:
         run: npm install # 依存関係のインストール
 
       - name: Run tests # (ステップ名) ステップ4 テストを実行するための名前を指定
-        run: npm test # テストの実行   
+        run: npm run test # テストの実行   
