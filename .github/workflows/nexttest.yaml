@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository # (ステップ名) ステップ1の最初に何をするのかを明確にするための名前を指定
         uses: actions/checkout@v7 # GitHub Actions公式のcheckoutアクションを使用してリポジトリをチェックアウト
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Set up Node.js # (ステップ名) ステップ2 Node.jsの環境をセットアップするための名前を指定
         uses: actions/setup-node@v7 # Node.jsの環境をセットアップアクションを使用して構築
