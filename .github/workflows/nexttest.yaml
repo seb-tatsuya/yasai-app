@@ -34,3 +34,6 @@ jobs:
       
       - name: print DB_USER # (ステップ名) ステップ5 環境変数の値を確認するための名前を指定
         run: echo "DB_USER is $DB_USER" # 環境変数DB_USERの値を出力
+
+      - name: print test_api_key # (ステップ名) ステップ6 環境変数の値を確認するための名前を指定
+        run: echo "test_api_key is ${{ secrets.TEST_API_KEY }}" # GitHub Secretsに設定した環境変数TEST_API_KEYの値を出力
