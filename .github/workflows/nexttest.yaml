@@ -9,6 +9,7 @@ env:
   APP_NAME: "yasai-app"
   ENABLE_LOGS: true
   RETRY_COUNT: 3
+  DB_USER: "postgres"
 
 # 
 jobs:
@@ -30,3 +31,6 @@ jobs:
 
       - name: Run tests # (ステップ名) ステップ4 テストを実行するための名前を指定
         run: npm run test -- --runTestsByPath src/App.test.js --watchAll=false
+      
+      - name: print DB_USER # (ステップ名) ステップ5 環境変数の値を確認するための名前を指定
+        run: echo "DB_USER is $DB_USER" # 環境変数DB_USERの値を出力
