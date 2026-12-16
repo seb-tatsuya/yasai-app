@@ -37,3 +37,14 @@ jobs:
 
       - name: print test_api_key # (ステップ名) ステップ6 環境変数の値を確認するための名前を指定
         run: echo "test_api_key is ${{ secrets.TEST_API_KEY }}" # GitHub Secretsに設定した環境変数TEST_API_KEYの値を出力
+
+      - name: Failure Log # ひとつ前のステップが失敗した場合に実行
+        if: failure() # 直前のステップが失敗した場合に実行される条件を指定
+        run: echo "The previous step failed. Please check the logs for details." # 失敗時のメッセージを出力
+
+      - name: Get Time
+        id: get_time
+        run: echo "TIME=$(date)" >> $GITHUB_OUTPUT # 現在の日時を取得してGitHub Actionsの出力変数に設定
+
+      - name: Print Time 
+        run: echo "Current time is ${{ steps.get_time.outputs.TIME }}" # 取得
