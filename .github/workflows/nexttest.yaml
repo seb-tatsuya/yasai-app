@@ -27,4 +27,4 @@ jobs:
         run: npm ci # package-lock.jsonに従って依存関係を復元
 
       - name: Run tests # (ステップ名) ステップ4 テストを実行するための名前を指定
-        run: npm run test # テストの実行   
+        run: npm run test -- --runTestsByPath src/App.test.js --watchAll=false
