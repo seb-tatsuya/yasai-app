@@ -1,0 +1,50 @@
+name: run nexttest.yaml
+
+# Trigger
+on:
+  pull_request: # プルリクエストをトリガーにする
+    branches: ["main"]
+
+env:
+  APP_NAME: "yasai-app"
+  ENABLE_LOGS: true
+  RETRY_COUNT: 3
+  DB_USER: "postgres"
+
+# 
+jobs:
+  test: # jobの名前（ID）
+    runs-on: ubuntu-latest # 最新のubuntuのLTS版をjobの実行環境に指定(環境だけ作られるイメージ)
+    steps:
+      - name: Checkout repository # (ステップ名) ステップ1の最初に何をするのかを明確にするための名前を指定
+        uses: actions/checkout@v7 # GitHub Actions公式のcheckoutアクションを使用してリポジトリをチェックアウト
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Set up Node.js # (ステップ名) ステップ2 Node.jsの環境をセットアップするための名前を指定
+        uses: actions/setup-node@v7 # Node.jsの環境をセットアップアクションを使用して構築
+        with: # usesのアクションに渡すパラメータを指定するためのwith
+          node-version: '18' # Node.jsのバージョンを指定
+
+      - name: Install dependencies # (ステップ名) ステップ3 コードを動かすのに必要なライブラリーをインストールさせる
+        run: npm ci # package-lock.jsonに従って依存関係を復元
+
+      - name: Run tests # (ステップ名) ステップ4 テストを実行するための名前を指定
+        run: npm run test -- --runTestsByPath src/App.test.js --watchAll=false
+      
+      - name: print DB_USER # (ステップ名) ステップ5 環境変数の値を確認するための名前を指定
+        run: echo "DB_USER is $DB_USER" # 環境変数DB_USERの値を出力
+
+      - name: print test_api_key # (ステップ名) ステップ6 環境変数の値を確認するための名前を指定
+        run: echo "test_api_key is ${{ secrets.TEST_API_KEY }}" # GitHub Secretsに設定した環境変数TEST_API_KEYの値を出力
+
+      - name: Failure Log # ひとつ前のステップが失敗した場合に実行
+        if: failure() # 直前のステップが失敗した場合に実行される条件を指定
+        run: echo "The previous step failed. Please check the logs for details." # 失敗時のメッセージを出力
+
+      - name: Get Time
+        id: get_time
+        run: echo "TIME=$(date)" >> $GITHUB_OUTPUT # 現在の日時を取得してGitHub Actionsの出力変数に設定
+
+      - name: Print Time 
+        run: echo "Current time is ${{ steps.get_time.outputs.TIME }}" # 取得
